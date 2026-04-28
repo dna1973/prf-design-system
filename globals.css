@@ -1,10 +1,16 @@
 /* ============================================
    PRF Design System — globals.css
-   Tema shadcn/ui alinhado ao Manual de Identidade Visual da PRF
-   v1.0 · 2026
+   Versão 1.1 (2026)
+
+   Tema shadcn/ui alinhado ao Manual de Identidade Visual da PRF.
+   Mudanças v1.1:
+   - Tipografia: Fira Sans → Inter
+   - --background: branco (#FFFFFF) → cinza claro (#F5F5F5)
+   - novo token --card / --popover continuam brancos (superfícies elevadas)
+   - Material Symbols como família oficial de ícones
    ============================================ */
 
-@import "./fonts.css"; /* declarações @font-face do Fira Sans */
+@import "./fonts.css";
 
 @tailwind base;
 @tailwind components;
@@ -41,14 +47,17 @@
     --status-danger: #B32020;
     --status-info: #1E4FB2;
 
-    /* — Tipografia — */
-    --font-sans: "Fira Sans", system-ui, -apple-system, sans-serif;
+    /* — Tipografia (v1.1: Inter) — */
+    --font-sans: "Inter", "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-icons: "Material Symbols Outlined", system-ui, sans-serif;
 
-    /* — Aliases semânticos (tema claro) — */
-    --bg: var(--prf-branco);
-    --bg-subtle: #F7F7F8;
-    --bg-muted: #ECEDEF;
+    /* — Aliases semânticos (tema claro) —
+       v1.1: bg passa de branco puro para #F5F5F5; branco fica em superfícies elevadas */
+    --bg: #F5F5F5;
+    --bg-elevated: var(--prf-branco);
+    --bg-subtle: #ECEDEF;
+    --bg-muted: #DCDEE3;
     --fg: #0B0D14;
     --fg-muted: #5B6373;
     --fg-subtle: #8E94A1;
@@ -59,17 +68,16 @@
     --highlight: var(--prf-amarelo);
 
     /* ====== TOKENS SHADCN/UI ======
-       formato HSL canal-a-canal (sem hsl(...)), usado pelas vars do shadcn.
-       valores derivados das cores institucionais via conversão HEX→HSL. */
+       formato HSL canal-a-canal (sem hsl(...)), usado pelas vars do shadcn. */
 
-    /* base */
-    --background: 0 0% 100%;              /* #FFFFFF */
-    --foreground: 228 27% 6%;             /* neutral-900 #0B0D14 */
+    /* base — v1.1: --background agora é HSL de #F5F5F5 (era 0 0% 100%) */
+    --background: 0 0% 96%;               /* #F5F5F5 */
+    --foreground: 228 27% 6%;             /* #0B0D14 */
 
-    /* superfícies */
-    --card: 0 0% 100%;
+    /* superfícies elevadas (cards, popovers) continuam brancas */
+    --card: 0 0% 100%;                    /* #FFFFFF */
     --card-foreground: 228 27% 6%;
-    --popover: 0 0% 100%;
+    --popover: 0 0% 100%;                 /* #FFFFFF */
     --popover-foreground: 228 27% 6%;
 
     /* primária = AZUL PRF */
@@ -81,23 +89,23 @@
     --secondary-foreground: 230 100% 15%;
 
     /* muted = fundos discretos */
-    --muted: 220 7% 95%;                  /* neutral-100 #ECEDEF */
-    --muted-foreground: 222 12% 40%;      /* neutral-500 #5B6373 */
+    --muted: 220 7% 92%;                  /* um pouco mais escuro que --background */
+    --muted-foreground: 222 12% 40%;
 
     /* accent = AMARELO PRF (destaques e alertas) */
     --accent: 47 100% 50%;                /* #FFC900 */
-    --accent-foreground: 230 100% 15%;    /* texto azul sobre amarelo */
+    --accent-foreground: 230 100% 15%;
 
     /* destrutivo */
     --destructive: 0 70% 41%;             /* #B32020 */
     --destructive-foreground: 0 0% 100%;
 
     /* bordas, inputs, ring */
-    --border: 222 11% 87%;                /* neutral-200 #DCDEE3 */
+    --border: 222 11% 87%;                /* #DCDEE3 */
     --input: 222 11% 87%;
     --ring: 230 100% 15%;                 /* azul PRF no foco */
 
-    /* gráficos (padrão recharts/shadcn) — paleta institucional */
+    /* gráficos (paleta institucional) */
     --chart-1: 230 100% 15%;              /* azul-PRF */
     --chart-2: 47 100% 50%;               /* amarelo-PRF */
     --chart-3: 230 47% 32%;               /* azul-40 */
@@ -105,13 +113,13 @@
     --chart-5: 222 19% 56%;               /* azul-60 */
 
     /* raio padrão */
-    --radius: 0.5rem;                     /* 8px — mid-ground entre 6 e 8 do manual */
+    --radius: 0.5rem;
   }
 
   .dark,
   [data-theme="dark"] {
-    /* sobrescreve vars do PRF pra tema dark */
     --bg: #060814;
+    --bg-elevated: #0B0F1F;
     --bg-subtle: #0B0F1F;
     --bg-muted: #131830;
     --fg: #ECEEF5;
@@ -122,7 +130,6 @@
     --accent: var(--prf-amarelo);
     --accent-fg: var(--prf-azul);
 
-    /* shadcn dark — invertendo papéis: amarelo vira primary pra ganhar destaque */
     --background: 230 60% 5%;
     --foreground: 230 18% 94%;
 
@@ -131,9 +138,9 @@
     --popover: 230 50% 7%;
     --popover-foreground: 230 18% 94%;
 
-    /* no dark, AMARELO PRF assume papel de primária (visível) */
-    --primary: 47 100% 50%;               /* #FFC900 */
-    --primary-foreground: 230 100% 15%;   /* texto azul sobre amarelo */
+    /* no dark, AMARELO PRF assume papel de primária */
+    --primary: 47 100% 50%;
+    --primary-foreground: 230 100% 15%;
 
     --secondary: 230 40% 14%;
     --secondary-foreground: 230 18% 94%;
@@ -149,7 +156,7 @@
 
     --border: 230 35% 18%;
     --input: 230 35% 18%;
-    --ring: 47 100% 50%;                  /* amarelo no foco do dark */
+    --ring: 47 100% 50%;
 
     --chart-1: 47 100% 50%;
     --chart-2: 230 100% 75%;
@@ -168,17 +175,40 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
-    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    /* recursos opentype do Inter para melhor legibilidade em tela */
+    font-feature-settings: "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1, "ss01" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.011em;
   }
 
-  /* hierarquia tipográfica do manual (uso opcional via classes utility) */
+  /* — Material Symbols (icone com peso variável, herda currentColor) — */
+  .material-symbols-outlined {
+    font-family: var(--font-icons);
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+
+  /* hierarquia tipográfica do Caderno 10 */
   .typo-display    { font-size: 4.5rem;  line-height: 1.11; font-weight: 800; letter-spacing: -0.035em; }
   .typo-h1         { font-size: 3rem;    line-height: 1.17; font-weight: 700; letter-spacing: -0.025em; }
   .typo-h2         { font-size: 2rem;    line-height: 1.25; font-weight: 700; }
