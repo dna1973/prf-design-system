@@ -1,13 +1,14 @@
 /**
  * PRF Design System — Tailwind v3 config
- * v1.0 · 2026
+ * v1.1 · 2026
  *
- * Mapeia os tokens do Manual de Identidade Visual da PRF para utilities Tailwind.
+ * Mudanças v1.1:
+ * - fontFamily.sans: Fira Sans → Inter
+ * - fontFamily.icons: nova família "Material Symbols Outlined"
+ * - colors.neutral.50: #F7F7F8 → #F5F5F5
+ *
+ * Mapeia os tokens do MIV 7.0 da PRF para utilities Tailwind.
  * Cores institucionais: Azul PRF (#000D4B), Amarelo PRF (#FFC900), Branco.
- * Escalas auxiliares (azul-10..95, amarelo-20..100) para UI digital.
- *
- * Uso esperado: importar tokens.css e fonts.css no globals; este config
- * apenas espelha as variáveis pra ficar disponível em classes utility.
  */
 
 /** @type {import('tailwindcss').Config} */
@@ -46,7 +47,7 @@ module.exports = {
           80: "#B5BBD3",
           90: "#DCDFEC",
           95: "#F1F2F8",
-          DEFAULT: "#000D4B", // azul-PRF
+          DEFAULT: "#000D4B",
         },
 
         // — Escala auxiliar de amarelo (destaques e alertas) —
@@ -61,9 +62,10 @@ module.exports = {
         },
 
         // — Neutros (não institucionais, só auxiliar) —
+        // v1.1: neutral-50 alterado de #F7F7F8 para #F5F5F5
         neutral: {
           0: "#FFFFFF",
-          50: "#F7F7F8",
+          50: "#F5F5F5",
           100: "#ECEDEF",
           200: "#DCDEE3",
           300: "#C2C5CD",
@@ -83,8 +85,9 @@ module.exports = {
           info: "#1E4FB2",
         },
 
-        // — Aliases semânticos via CSS vars (suportam tema dark) —
+        // — Aliases semânticos via CSS vars —
         bg: "var(--bg)",
+        "bg-elevated": "var(--bg-elevated)",
         "bg-subtle": "var(--bg-subtle)",
         "bg-muted": "var(--bg-muted)",
         fg: "var(--fg)",
@@ -98,12 +101,15 @@ module.exports = {
       },
 
       // ====== TIPOGRAFIA ======
+      // v1.1: Inter como família primária (era Fira Sans)
       fontFamily: {
         sans: [
-          "Fira Sans",
+          "Inter",
+          "Inter Variable",
           "system-ui",
           "-apple-system",
-          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
           "sans-serif",
         ],
         mono: [
@@ -113,10 +119,15 @@ module.exports = {
           "Menlo",
           "monospace",
         ],
+        // v1.1: nova família para iconografia oficial
+        icons: [
+          "Material Symbols Outlined",
+          "system-ui",
+          "sans-serif",
+        ],
       },
 
       fontSize: {
-        // escala modular base 16 do manual
         12: ["0.75rem", { lineHeight: "1rem" }],
         13: ["0.8125rem", { lineHeight: "1.125rem" }],
         14: ["0.875rem", { lineHeight: "1.25rem" }],
@@ -149,9 +160,8 @@ module.exports = {
         wider: "0.18em",
       },
 
-      // ====== ESPAÇAMENTO (escala base 4) ======
+      // ====== ESPAÇAMENTO ======
       spacing: {
-        // mantém defaults do tailwind, só adiciona tokens nomeados
         "sp-1": "4px",
         "sp-2": "8px",
         "sp-3": "12px",
@@ -174,10 +184,10 @@ module.exports = {
         6: "6px",
         8: "8px",
         pill: "999px",
-        DEFAULT: "6px", // padrão da PRF
+        DEFAULT: "6px",
       },
 
-      // ====== SOMBRAS (institucionais, contidas, baseadas no azul-PRF) ======
+      // ====== SOMBRAS ======
       boxShadow: {
         "prf-sm": "0 1px 2px rgba(0, 13, 75, 0.06)",
         "prf-md":
@@ -186,13 +196,10 @@ module.exports = {
           "0 8px 28px rgba(0, 13, 75, 0.10), 0 2px 6px rgba(0, 13, 75, 0.05)",
       },
 
-      // ====== BORDAS ======
       ringColor: {
         DEFAULT: "#000D4B",
       },
     },
   },
-  plugins: [
-    // se usar shadcn: require("tailwindcss-animate")
-  ],
+  plugins: [],
 };
